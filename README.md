@@ -8,7 +8,7 @@ A durability conformance harness for agent runtimes. It kills an agent process w
 2. **Exactly-once effects**: external side effects happen once, even when the runtime re-attempts them. Attempts and effects are reported separately.
 3. **No lost or phantom steps**: every golden step appears exactly once in the stitched trace.
 
-Status: early development. See [DESIGN.md](DESIGN.md) for the protocol and [ROADMAP.md](ROADMAP.md) for progress.
+Status: v0.1.0. Every task in [ROADMAP.md](ROADMAP.md) is done; see [DESIGN.md](DESIGN.md) for the protocol.
 
 ## Quickstart
 
