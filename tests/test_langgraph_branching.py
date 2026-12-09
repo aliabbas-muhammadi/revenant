@@ -21,8 +21,8 @@ def test_branching_graph_matches_the_reference_final_hash(tmp_path):
     assert len(list(EffectSink(tmp_path / "lg" / "effects.jsonl").effects())) == 9
 
 
-def test_every_node_has_a_conditional_edge():
-    graph = build_graph(get_workload("branching"), "unused-dir")
+def test_every_node_has_a_conditional_edge(tmp_path):
+    graph = build_graph(get_workload("branching"), tmp_path)
     assert set(graph.branches) == set(graph.nodes)
 
 
