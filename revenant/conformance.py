@@ -121,7 +121,12 @@ class ConformanceResult:
 
     @property
     def passed(self) -> bool:
-        return not self.nothing_damaged and all(b.passed for b in self.boundaries)
+        # A sweep with no boundaries killed nothing, so it has shown nothing.
+        return (
+            bool(self.boundaries)
+            and not self.nothing_damaged
+            and all(b.passed for b in self.boundaries)
+        )
 
     @property
     def verdict(self) -> Verdict:

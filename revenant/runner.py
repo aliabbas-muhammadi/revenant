@@ -227,12 +227,16 @@ def kill_and_resume(
     damaged = damage(workdir) if damage is not None else False
     adapter = factory()
     adapter.build(workload, workdir)
+    if damaged:
+        # The adapter may keep its trace in the damaged file, and there is no resume to compare.
+        resumed = spawn_child(cmd, timeout=timeout)
+        return KillResume(boundary, killed, resumed, (), residue, damaged=True)
     pre = adapter.state_trace()
     resumed = spawn_child(cmd, timeout=timeout)
     post = adapter.state_trace()
     snapshots = adapter.state_snapshots()
     # The reference trace is cumulative, so the post-resume trace starts at step 1.
-    return KillResume(boundary, killed, resumed, stitch(pre, post), residue, snapshots, damaged)
+    return KillResume(boundary, killed, resumed, stitch(pre, post), residue, snapshots)
 
 
 def _name_field(

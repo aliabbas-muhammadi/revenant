@@ -36,6 +36,15 @@ def test_example_passes_linear(tmp_path, mode):
     assert result.duplicated == 0
 
 
+def test_a_damaged_checkpoint_is_scored_not_raised(tmp_path):
+    runner = _load("run_sweep")
+    result = sweep(
+        runner.MinimalAdapter, get_workload("linear"), tmp_path, boundaries=[4],
+        argv_for=runner.argv_for("linear"), chaos="corrupt",
+    )  # fmt: skip
+    assert result.damaged == 1 and result.passed
+
+
 def test_example_without_the_ledger_fails_mid_kills(tmp_path):
     runner = _load("run_sweep")
     naive = EXAMPLE / "adapter.py"
