@@ -9,15 +9,20 @@ def summary_line(result: ConformanceResult, planned: int | None = None) -> str:
     """The headline line from DESIGN.md.
 
     ``planned`` is the number of boundaries the sweep set out to kill at; it
-    defaults to the number actually scored. Duplicated and lost/phantom counts
-    appear only when non-zero, so a clean pass keeps the canonical shape.
+    defaults to the number actually scored. Resumes and effects cover only
+    boundaries compared with the golden run, not those where chaos damaged the
+    checkpoint. Duplicated and lost/phantom counts appear only when non-zero, so a
+    clean pass keeps the canonical shape.
     """
     total = result.total
     parts = [
-        f"killed at {total}/{planned if planned is not None else total} boundaries",
-        f"resumes: {result.identical_resumes}/{total} identical",
-        f"effects: {result.effects_once} once each",
+        f"killed at {result.kills}/{planned if planned is not None else total} boundaries",
     ]
+    if result.compared or not total:
+        parts.append(f"resumes: {result.identical_resumes}/{len(result.compared)} identical")
+        parts.append(f"effects: {result.effects_once} once each")
+    if result.failed_resumes:
+        parts.append(f"resumes that crashed: {result.failed_resumes}")
     if result.duplicated:
         parts.append(f"duplicated: {result.duplicated}")
     if result.lost_or_phantom:
@@ -27,6 +32,8 @@ def summary_line(result: ConformanceResult, planned: int | None = None) -> str:
         parts.append(f"chaos: {result.chaos}")
         if result.damaged:
             parts.append(f"damage refused: {result.refused}/{result.damaged}")
+        elif result.nothing_damaged:
+            parts.append("no checkpoint to damage")
     parts.append(f"verdict: {result.verdict.value}")
     return " · ".join(parts)
 
@@ -99,6 +106,11 @@ def report_dict(
         for b in result.boundaries
     ]
     for entry, b in zip(boundaries, result.boundaries, strict=True):
+        # Additive keys: present only when the crash or the resume went wrong.
+        if not b.killed:
+            entry["killed"] = False
+        if not b.resumed:
+            entry["resumed"] = False
         if b.wall_seconds is not None:
             entry["wall_seconds"] = round(b.wall_seconds, 3)
         if b.attempt_histogram:
@@ -155,12 +167,16 @@ def markdown_from_dict(data: dict[str, object]) -> str:
             resume = f"diverged at step {det['first_divergent_step']}"
         else:
             resume = "final state differs"
+        if b.get("resumed") is False:
+            resume = "resume crashed"
+        if b.get("killed") is False:
+            resume = "never killed"
         extra = ""
         if chaos:
             detected = b.get("detected")
             damage = "-" if detected is None else ("refused" if detected else "NOT detected")
             extra = f"| {chaos} | {damage} "
-            if detected:
+            if detected and b.get("killed") is not False:
                 resume = "refused (damage detected)"
         lines.append(
             f"| {b['boundary']} | {b['mode']} | {resume} | {eff['once']} "

@@ -1,17 +1,17 @@
 # reference · linear
 
-killed at 12/12 boundaries · resumes: 12/12 identical · effects: 3 once each · unconfirmed: 0 · chaos: all · damage refused: 12/12 · verdict: PASS
+killed at 12/12 boundaries · unconfirmed: 0 · chaos: all · damage refused: 12/12 · verdict: PASS
 
 | boundary | mode | resume | effects once | duplicated | missing | unconfirmed | lost | phantom | chaos | damage | result |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---|---|---|
-| 1 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
-| 2 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
-| 3 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
-| 4 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
-| 5 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
-| 6 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
-| 7 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
-| 8 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 1 | boundary | refused (damage detected) | 0 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 2 | boundary | refused (damage detected) | 0 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 3 | boundary | refused (damage detected) | 1 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 4 | boundary | refused (damage detected) | 1 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 5 | boundary | refused (damage detected) | 1 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 6 | boundary | refused (damage detected) | 2 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 7 | boundary | refused (damage detected) | 2 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
+| 8 | boundary | refused (damage detected) | 2 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
 | 9 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
 | 10 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
 | 11 | boundary | refused (damage detected) | 3 | 0 | 0 | 0 | 0 | 0 | all | refused | pass |
