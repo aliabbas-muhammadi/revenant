@@ -37,9 +37,10 @@ def test_aggregate_sorts_boundaries():
     assert [b.boundary for b in r.boundaries] == [1, 2, 3]
 
 
-def test_empty_result_is_vacuously_passing_with_zero_totals():
+def test_a_sweep_with_no_boundaries_does_not_pass():
     r = ConformanceResult("a", "w", ())
     assert r.total == 0 and r.effects_once == 0
+    assert not r.passed
 
 
 def test_verdict_pass():

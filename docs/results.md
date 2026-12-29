@@ -16,8 +16,11 @@ workloads are broken, not the system under test.
 
 The reference runtime again, run with `--chaos` modes: `dup`, `timeout`,
 `corrupt` (a bit flipped in the checkpoint body) and `all`. All twelve reports
-pass, so the reference tolerates duplicate and slow deliveries and a damaged
-checkpoint without losing determinism or exactly-once effects.
+pass. Under `dup` and `timeout` every resume is still identical to the golden run,
+which itself runs without any injected faults, and effects happen once each.
+Under `corrupt` and `all` the runtime refuses the damaged checkpoint at every
+boundary, so there is no resume to compare: those reports show that the damage was
+caught and that no effect ran twice before the refusal.
 
 ## Mutants (`results/mutants/`)
 

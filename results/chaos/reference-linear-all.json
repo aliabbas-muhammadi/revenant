@@ -13,7 +13,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 0,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -22,7 +22,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.204
     },
     {
       "boundary": 2,
@@ -36,7 +37,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 0,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -45,7 +46,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.383
     },
     {
       "boundary": 3,
@@ -59,7 +61,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 1,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -68,7 +70,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.414
     },
     {
       "boundary": 4,
@@ -82,7 +85,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 1,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -91,7 +94,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.294
     },
     {
       "boundary": 5,
@@ -105,7 +109,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 1,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -114,7 +118,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.214
     },
     {
       "boundary": 6,
@@ -128,7 +133,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 2,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -137,7 +142,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.206
     },
     {
       "boundary": 7,
@@ -151,7 +157,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 2,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -160,7 +166,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.228
     },
     {
       "boundary": 8,
@@ -174,7 +181,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 2,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -183,7 +190,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.158
     },
     {
       "boundary": 9,
@@ -206,7 +214,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.198
     },
     {
       "boundary": 10,
@@ -229,7 +238,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.183
     },
     {
       "boundary": 11,
@@ -252,7 +262,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.142
     },
     {
       "boundary": 12,
@@ -275,17 +286,18 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.121
     }
   ],
   "chaos": "all",
   "schema_version": 1,
-  "summary": "killed at 12/12 boundaries \u00b7 resumes: 12/12 identical \u00b7 effects: 3 once each \u00b7 unconfirmed: 0 \u00b7 chaos: all \u00b7 damage refused: 12/12 \u00b7 verdict: PASS",
+  "summary": "killed at 12/12 boundaries \u00b7 unconfirmed: 0 \u00b7 chaos: all \u00b7 damage refused: 12/12 \u00b7 verdict: PASS",
   "verdict": "PASS",
   "versions": {
-    "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
-    "python": "3.11.18",
-    "revenant": "0.0.1"
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "revenant": "0.1.0"
   },
   "workload": "linear"
 }

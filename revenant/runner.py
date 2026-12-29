@@ -55,9 +55,13 @@ def require_sigkill() -> None:
 
 
 @contextmanager
-def _without_kill_env() -> Iterator[None]:
-    """Hide kill variables so an inherited ``REVENANT_KILL_AT`` cannot hit a golden run."""
-    saved = {k: os.environ.pop(k) for k in KILL_VARS if k in os.environ}
+def _without_fault_env() -> Iterator[None]:
+    """Hide kill and chaos variables: the golden run is the fault-free baseline.
+
+    A golden run that suffered the same duplicated deliveries as the runs scored
+    against it would make a runtime that doubles every effect look exact.
+    """
+    saved = {k: os.environ.pop(k) for k in (*KILL_VARS, CHAOS_ENV) if k in os.environ}
     try:
         yield
     finally:
@@ -69,9 +73,10 @@ def golden_run(factory: AdapterFactory, workload: Workload, workdir: str | Path)
     workdir = Path(workdir)
     if workdir.exists() and any(workdir.iterdir()):
         raise ValueError(f"golden run needs an empty workdir, got {workdir}")
-    adapter = factory()
-    adapter.build(workload, workdir)
-    with _without_kill_env():
+    with _without_fault_env():
+        # Built inside too: an adapter may read its injections before it runs.
+        adapter = factory()
+        adapter.build(workload, workdir)
         result = adapter.run()
     if not result.completed:
         raise RuntimeError("golden run did not complete")
@@ -222,12 +227,16 @@ def kill_and_resume(
     damaged = damage(workdir) if damage is not None else False
     adapter = factory()
     adapter.build(workload, workdir)
+    if damaged:
+        # The adapter may keep its trace in the damaged file, and there is no resume to compare.
+        resumed = spawn_child(cmd, timeout=timeout)
+        return KillResume(boundary, killed, resumed, (), residue, damaged=True)
     pre = adapter.state_trace()
     resumed = spawn_child(cmd, timeout=timeout)
     post = adapter.state_trace()
     snapshots = adapter.state_snapshots()
     # The reference trace is cumulative, so the post-resume trace starts at step 1.
-    return KillResume(boundary, killed, resumed, stitch(pre, post), residue, snapshots, damaged)
+    return KillResume(boundary, killed, resumed, stitch(pre, post), residue, snapshots)
 
 
 def _name_field(
@@ -363,16 +372,19 @@ def _sweep(
             "boundary %d (%s): killed=%s resumed=%s in %.2fs",
             k, mode, run.killed.status.value, run.resumed.status.value, wall,
         )  # fmt: skip
+        killed = run.killed.status is ChildStatus.KILLED
         if run.damaged:
-            # The golden scores stand in for the properties: a refused resume has no
-            # trace to compare, and what is being judged is only whether it refused.
+            # A refused resume has no trace to compare, so the golden scores stand in for
+            # determinism and steps. Effects are real: the run stopped early, so some may
+            # not have happened yet, but none may have happened twice.
             return BoundaryResult(
                 k,
                 mode,
                 score_determinism(golden.trace, golden.trace, k),
-                score_effects(golden_effects, golden_effects),
+                replace(score_effects(golden_effects, _read_effects(workdir)), missing=()),
                 score_steps(golden.trace, golden.trace),
                 detected=run.refused,
+                killed=killed,
                 wall_seconds=wall,
             )
         return BoundaryResult(
@@ -384,6 +396,8 @@ def _sweep(
             ),
             score_effects(golden_effects, _read_effects(workdir), run.residue),
             score_steps(golden.trace, run.stitched),
+            killed=killed,
+            resumed=run.resumed.status is ChildStatus.COMPLETED,
             wall_seconds=wall,
             tools=tool_breakdown(workdir),
             attempt_histogram=attempt_histogram(workdir),

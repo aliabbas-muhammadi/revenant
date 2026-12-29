@@ -13,7 +13,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 0,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -22,7 +22,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.225
     },
     {
       "boundary": 2,
@@ -36,7 +37,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 1,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -45,7 +46,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.346
     },
     {
       "boundary": 3,
@@ -59,7 +61,7 @@
       "effects": {
         "duplicated": [],
         "missing": [],
-        "once": 3,
+        "once": 2,
         "unconfirmed": [],
         "unexpected": []
       },
@@ -68,7 +70,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.337
     },
     {
       "boundary": 4,
@@ -91,7 +94,8 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.351
     },
     {
       "boundary": 5,
@@ -114,17 +118,18 @@
       "steps": {
         "lost": [],
         "phantom": []
-      }
+      },
+      "wall_seconds": 0.537
     }
   ],
   "chaos": "all",
   "schema_version": 1,
-  "summary": "killed at 5/5 boundaries \u00b7 resumes: 5/5 identical \u00b7 effects: 3 once each \u00b7 unconfirmed: 0 \u00b7 chaos: all \u00b7 damage refused: 5/5 \u00b7 verdict: PASS",
+  "summary": "killed at 5/5 boundaries \u00b7 unconfirmed: 0 \u00b7 chaos: all \u00b7 damage refused: 5/5 \u00b7 verdict: PASS",
   "verdict": "PASS",
   "versions": {
-    "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
-    "python": "3.11.18",
-    "revenant": "0.0.1"
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "revenant": "0.1.0"
   },
   "workload": "fanout"
 }

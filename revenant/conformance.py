@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from enum import Enum
 
+from revenant.chaos import damages_checkpoint
 from revenant.scoring import DeterminismScore, EffectsScore, StepsScore
 
 
@@ -29,6 +30,10 @@ class BoundaryResult:
     #: Chaos damage injected before the resume: ``None`` none, ``True`` the runtime
     #: refused the damaged state with a named error, ``False`` it carried on regardless.
     detected: bool | None = None
+    #: Whether the child really died by SIGKILL. A sweep that never killed proves nothing.
+    killed: bool = True
+    #: Whether the resume exited cleanly. Not judged when chaos damaged the state.
+    resumed: bool = True
     #: Wall time of this boundary's kill and resume. Volatile: excluded from equality.
     wall_seconds: float | None = field(default=None, compare=False)
     #: Per tool: ``attempts`` (None when the runtime keeps no ledger) and ``effects`` seen.
@@ -38,9 +43,12 @@ class BoundaryResult:
 
     @property
     def passed(self) -> bool:
+        if not self.killed:
+            return False
         if self.detected is not None:
-            return self.detected
-        return self.determinism.passed and self.effects.passed and self.steps.passed
+            return self.detected and self.effects.passed
+        properties = (self.determinism, self.effects, self.steps)
+        return self.resumed and all(p.passed for p in properties)
 
 
 @dataclass(frozen=True)
@@ -61,13 +69,28 @@ class ConformanceResult:
         return len(self.boundaries)
 
     @property
+    def kills(self) -> int:
+        """Boundaries where the child really died by SIGKILL."""
+        return sum(1 for b in self.boundaries if b.killed)
+
+    @property
+    def failed_resumes(self) -> int:
+        """Undamaged boundaries whose resume did not exit cleanly."""
+        return sum(1 for b in self.boundaries if not b.resumed)
+
+    @property
+    def compared(self) -> tuple[BoundaryResult, ...]:
+        """Boundaries whose resume was compared with the golden run (nothing damaged)."""
+        return tuple(b for b in self.boundaries if b.detected is None)
+
+    @property
     def identical_resumes(self) -> int:
-        return sum(1 for b in self.boundaries if b.determinism.passed)
+        return sum(1 for b in self.compared if b.determinism.passed)
 
     @property
     def effects_once(self) -> int:
         """Effects that happened exactly once, taken from the worst boundary."""
-        return min((b.effects.once for b in self.boundaries), default=0)
+        return min((b.effects.once for b in self.compared), default=0)
 
     @property
     def duplicated(self) -> int:
@@ -92,8 +115,18 @@ class ConformanceResult:
         return sum(1 for b in self.boundaries if b.detected)
 
     @property
+    def nothing_damaged(self) -> bool:
+        """The chaos mode promised damage but found no checkpoint it could corrupt."""
+        return damages_checkpoint(self.chaos) and not self.damaged
+
+    @property
     def passed(self) -> bool:
-        return all(b.passed for b in self.boundaries)
+        # A sweep with no boundaries killed nothing, so it has shown nothing.
+        return (
+            bool(self.boundaries)
+            and not self.nothing_damaged
+            and all(b.passed for b in self.boundaries)
+        )
 
     @property
     def verdict(self) -> Verdict:
